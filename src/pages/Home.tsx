@@ -9,6 +9,7 @@ import { Principles } from "@/components/sections/Principles";
 import { AboutTeaser } from "@/components/sections/AboutTeaser";
 import { Planner } from "@/components/sections/Planner";
 import { FAQ } from "@/components/sections/FAQ";
+import { InTheLab } from "@/components/sections/InTheLab";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { ContactSection } from "@/components/sections/Contact";
 
@@ -26,6 +27,7 @@ export default function Home() {
       <AboutTeaser />
       <Planner />
       <FAQ index="10" />
+      <InTheLab />
       <FinalCTA />
       <ContactSection />
     </>

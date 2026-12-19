@@ -62,7 +62,8 @@ function page(path: string): string {
 <h2>Services</h2>${services()}
 <h2>How we work</h2>${processHtml()}
 <h2>Who you work with</h2><p>A small team of engineers covering every layer of the stack. You talk directly to the people who build your project. <a href="/team">Meet the team</a>.</p>${disciplines()}
-<h2>Frequently asked questions</h2>${faqHtml()}`;
+<h2>Frequently asked questions</h2>${faqHtml()}
+<h2>In the lab</h2><p>Between client projects, we are building something of our own, starting from a question every team asks before a big decision: what happens if? In development.</p>`;
     case "/capabilities":
       return `<h1>Services: web development, AI, cloud and DevOps</h1>
 <p>Five domains, one team. Most real problems cross boundaries (interface, service, data, model, infrastructure), so we don't stop at any of them.</p>
