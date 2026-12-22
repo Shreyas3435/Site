@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef, type ReactNode } from "react";
 import { Navigate, useParams } from "react-router";
-import { getProject, projects } from "@/content/projects";
+import { getProject, PROJECT_NOTE, projects } from "@/content/projects";
 import { EASE_OUT } from "@/lib/easing";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { SlidingArrow } from "@/components/ui/Arrow";
@@ -40,7 +40,7 @@ export default function CaseStudy() {
               <SlidingArrow dir="right" className="rotate-180" /> All work
             </SmartLink>
             <span>
-              Case {project.index} / {String(projects.length).padStart(2, "0")}
+              Example {project.index} / {String(projects.length).padStart(2, "0")}
             </span>
           </motion.div>
           <p className="mt-12 eyebrow text-accent">{project.kicker}</p>
@@ -52,6 +52,14 @@ export default function CaseStudy() {
             className="mt-8 max-w-2xl text-lede text-fg-2"
           >
             {project.summary}
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.2, duration: 0.9, ease: EASE_OUT }}
+            className="mt-6 max-w-2xl border-l border-accent pl-4 text-fg-2"
+          >
+            {PROJECT_NOTE}
           </motion.p>
         </div>
       </header>
@@ -76,7 +84,7 @@ export default function CaseStudy() {
 
       {/* meta */}
       <section aria-label="Project details" className="shell mt-16 grid gap-10 border-b border-line pb-16 md:grid-cols-12">
-        <Meta title="Engagement" className="md:col-span-3">
+        <Meta title="Suited to" className="md:col-span-3">
           <p className="text-fg-2">{project.client}</p>
         </Meta>
         <Meta title="Scope" className="md:col-span-5">
@@ -129,7 +137,7 @@ export default function CaseStudy() {
       >
         <div className="shell flex items-end justify-between gap-8">
           <div>
-            <p className="eyebrow text-muted">Next case study</p>
+            <p className="eyebrow text-muted">Next example</p>
             <p className="mt-6 text-mega font-medium uppercase text-fg/40 transition-colors duration-500 group-hover:text-fg">
               {next.title}
             </p>

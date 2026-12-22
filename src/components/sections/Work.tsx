@@ -22,16 +22,22 @@ export function Work() {
 function Intro({ className }: { className?: string }) {
   return (
     <div className={className}>
-      <SectionLabel index="04">Selected work</SectionLabel>
-      <RevealText id="work-title" lines={["Things", "we've built."]} className="mt-8 text-mega font-medium uppercase" />
+      <SectionLabel index="04">Example work</SectionLabel>
+      <RevealText
+        id="work-title"
+        lines={["How we'd", "build it."]}
+        className="mt-8 text-mega font-medium uppercase"
+        // widen each word's mask: the tight tracking otherwise clips the final "D"
+        lineClassName="[&>span]:-mr-[0.06em] [&>span]:pr-[0.06em]"
+      />
       <p className="mt-8 max-w-md text-lede text-fg-2">
-        A few representative systems. Each one started as a hard problem, not a template.
+        Representative systems that show how we approach this kind of work. They are not client case studies.
       </p>
       <p className="mt-8 eyebrow text-muted">
         <span className="text-fg">
           <CountUp to={projects.length} />
         </span>{" "}
-        case studies — more being written up
+        example projects
       </p>
     </div>
   );
@@ -102,7 +108,7 @@ function HorizontalWork() {
           ))}
           <div className="flex w-[28vw] shrink-0 flex-col items-start gap-8">
             <p className="text-heading font-medium text-fg-2">
-              There's more we can't show yet — and a slot here for yours.
+              See how we'd approach each one, or bring us a problem of your own.
             </p>
             <Button to="/work" variant="ghost" size="lg">
               All work

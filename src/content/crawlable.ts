@@ -8,7 +8,7 @@
  * Relative imports only: this file is loaded by vite.config.ts.
  */
 import { capabilities } from "./capabilities";
-import { projects } from "./projects";
+import { PROJECT_NOTE, projects } from "./projects";
 import { BRAND, pages, SITE_URL } from "./seo";
 import { site } from "./site";
 import { crew, faqs, principles, process, stack } from "./studio";
@@ -70,8 +70,8 @@ function page(path: string): string {
 ${services()}
 <h2>Technology</h2>${ul(stack.map((g) => `<strong>${esc(g.group)}</strong>: ${esc(g.items.join(", "))}`))}`;
     case "/work":
-      return `<h1>Work: web, AI and automation projects</h1>
-<p>Representative systems across search, product and automation. Full write-ups are added as clients approve them.</p>
+      return `<h1>Work: example web, AI and automation projects</h1>
+<p>Representative systems across search, product and automation. They show how we approach this kind of work; they are not client case studies.</p>
 ${projects
   .map(
     (p) =>
@@ -95,9 +95,10 @@ ${projects
   }
   const project = projects.find((p) => `/work/${p.slug}` === path);
   if (project) {
-    return `<h1>${esc(project.title)}: case study</h1>
+    return `<h1>${esc(project.title)}: example project</h1>
+<p>${esc(PROJECT_NOTE)}</p>
 <p>${esc(project.kicker)}</p><p>${esc(project.summary)}</p>
-<p>Engagement: ${esc(project.client)}. Scope: ${esc(project.scope.join(", "))}.</p>
+<p>Suited to: ${esc(project.client)}. Scope: ${esc(project.scope.join(", "))}.</p>
 ${project.sections.map((s) => `<h2>${esc(s.heading)}</h2><p>${esc(s.body)}</p>`).join("")}`;
   }
   return "";

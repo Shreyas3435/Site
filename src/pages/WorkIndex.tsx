@@ -19,11 +19,11 @@ export default function WorkIndex() {
     <>
       <PageHero
         label="Work"
-        lines={["Selected", "work."]}
-        intro="Representative systems across search, product and automation. Full write-ups are added as clients approve them."
+        lines={["Example", "work."]}
+        intro="Representative systems across search, product and automation. They show how we approach this kind of work; they are not client case studies."
         aside={
           <p className="eyebrow text-muted">
-            <span className="text-fg">{String(projects.length).padStart(2, "0")}</span> case studies
+            <span className="text-fg">{String(projects.length).padStart(2, "0")}</span> example projects
           </p>
         }
       />
