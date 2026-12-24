@@ -9,9 +9,9 @@ import { EASE_OUT } from "@/lib/easing";
  * and SVG-native <animateMotion> moves the little data packets.
  */
 
-const stroke = "rgb(237 235 230 / 0.35)";
-const strokeDim = "rgb(237 235 230 / 0.14)";
-const accent = "#ff5b2e";
+const stroke = "color-mix(in srgb, var(--color-fg) 35%, transparent)";
+const strokeDim = "color-mix(in srgb, var(--color-fg) 14%, transparent)";
+const accent = "var(--color-accent)";
 
 const draw = (i = 0) => ({
   initial: { pathLength: 0, opacity: 0 },
@@ -25,7 +25,7 @@ const pop = (i = 0) => ({
   transition: { duration: 0.6, ease: EASE_OUT, delay: 0.15 + 0.05 * i },
 });
 
-function Label({ x, y, children, anchor = "start", color = "rgb(237 235 230 / 0.55)" }: {
+function Label({ x, y, children, anchor = "start", color = "color-mix(in srgb, var(--color-fg) 55%, transparent)" }: {
   x: number;
   y: number;
   children: string;
@@ -63,7 +63,7 @@ function Product() {
         <motion.circle key={i} {...pop(i)} cx={54 + i * 10} cy="52" r="2.5" fill={strokeDim} />
       ))}
       <motion.rect {...draw(2)} x="56" y="80" width="80" height="164" fill="none" stroke={strokeDim} />
-      <motion.rect {...draw(3)} x="148" y="80" width="196" height="72" fill="rgb(255 91 46 / 0.08)" stroke={accent} />
+      <motion.rect {...draw(3)} x="148" y="80" width="196" height="72" fill="color-mix(in srgb, var(--color-accent) 8%, transparent)" stroke={accent} />
       <motion.rect {...draw(4)} x="148" y="164" width="92" height="80" fill="none" stroke={strokeDim} />
       <motion.rect {...draw(5)} x="252" y="164" width="92" height="80" fill="none" stroke={strokeDim} />
       {[0, 1, 2, 3, 4].map((i) => (
@@ -93,7 +93,7 @@ function Engineering() {
             width="100"
             height="80"
             rx="4"
-            fill={i === 1 ? "rgb(255 91 46 / 0.08)" : "none"}
+            fill={i === 1 ? "color-mix(in srgb, var(--color-accent) 8%, transparent)" : "none"}
             stroke={i === 1 ? accent : stroke}
           />
           <Label x={t.x + 50} y={154} anchor="middle" color={i === 1 ? accent : undefined}>
@@ -143,7 +143,7 @@ function Intelligence() {
             x="236"
             y={80 + i * 26}
             height="16"
-            fill={i === 0 ? "rgb(255 91 46 / 0.55)" : "rgb(237 235 230 / 0.12)"}
+            fill={i === 0 ? "color-mix(in srgb, var(--color-accent) 55%, transparent)" : "color-mix(in srgb, var(--color-fg) 12%, transparent)"}
           />
         </g>
       ))}
@@ -157,7 +157,7 @@ function Infrastructure() {
   const nodes = Array.from({ length: 8 }).map((_, i) => ({ x: 50 + (i % 4) * 82, y: 150 + Math.floor(i / 4) * 64 }));
   return (
     <g>
-      <motion.rect {...draw(0)} x="150" y="40" width="100" height="36" rx="18" fill="rgb(255 91 46 / 0.08)" stroke={accent} />
+      <motion.rect {...draw(0)} x="150" y="40" width="100" height="36" rx="18" fill="color-mix(in srgb, var(--color-accent) 8%, transparent)" stroke={accent} />
       <Label x={200} y={62} anchor="middle" color={accent}>EDGE / LB</Label>
       <motion.rect {...draw(1)} x="34" y="128" width="332" height="148" rx="6" fill="none" stroke={strokeDim} strokeDasharray="4 4" />
       <Label x={42} y={120}>CLUSTER · AUTOSCALING</Label>
@@ -182,7 +182,7 @@ function Improvement() {
     <g>
       <motion.path {...draw(0)} d="M50 40 V240 H360" stroke={stroke} fill="none" />
       {[0, 1, 2, 3].map((i) => (
-        <motion.path key={i} {...draw(1 + i)} d={`M50 ${80 + i * 40} H360`} stroke="rgb(237 235 230 / 0.06)" />
+        <motion.path key={i} {...draw(1 + i)} d={`M50 ${80 + i * 40} H360`} stroke="color-mix(in srgb, var(--color-fg) 6%, transparent)" />
       ))}
       <motion.path
         {...draw(2)}

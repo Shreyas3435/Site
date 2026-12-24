@@ -20,7 +20,7 @@ export function Spotlight({ children, className }: { children: ReactNode; classN
     <div ref={ref} onPointerMove={onMove} className={cn("group/spot relative isolate overflow-hidden", className)}>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover/spot:opacity-100 [background:radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,50%),rgb(255_91_46/0.14),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover/spot:opacity-100 [background:radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,50%),color-mix(in_srgb,var(--color-accent)_14%,transparent),transparent_60%)]"
       />
       {children}
     </div>

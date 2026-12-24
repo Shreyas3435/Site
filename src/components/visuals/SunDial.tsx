@@ -121,8 +121,8 @@ export function SunDial({ className }: { className?: string }) {
         <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" className="block w-full overflow-visible">
           <defs>
             <radialGradient id={`beam-${uid}`} gradientUnits="userSpaceOnUse" cx={CX} cy={CY} r={R_NODE}>
-              <stop offset="0" stopColor="#ff5b2e" stopOpacity="0.55" />
-              <stop offset="1" stopColor="#ff5b2e" stopOpacity="0" />
+              <stop offset="0" stopColor="var(--color-accent)" stopOpacity="0.55" />
+              <stop offset="1" stopColor="var(--color-accent)" stopOpacity="0" />
             </radialGradient>
             <clipPath id={`sky-${uid}`}>
               <rect x="0" y="0" width={W} height={CY} />
@@ -184,7 +184,7 @@ export function SunDial({ className }: { className?: string }) {
               cy={CY}
               r={R_SUN}
               fill="none"
-              stroke="#ff5b2e"
+              stroke="var(--color-accent)"
               initial={{ scale: 1, opacity: 0.9 }}
               animate={{ scale: 2.6, opacity: 0 }}
               transition={{ duration: 1.6, ease: EASE_OUT, repeat: Infinity }}
@@ -193,7 +193,7 @@ export function SunDial({ className }: { className?: string }) {
           <g clipPath={`url(#sky-${uid})`}>
             <motion.path
               d={`M${CX - R_SUN} ${CY}A${R_SUN} ${R_SUN} 0 0 1 ${CX + R_SUN} ${CY}Z`}
-              fill="#ff5b2e"
+              fill="var(--color-accent)"
               initial={{ y: R_SUN + 6 }}
               animate={{ y: !inView ? R_SUN + 6 : active !== null ? -10 : 0 }}
               transition={{ duration: 1.1, ease: EASE_OUT, delay: inView && active === null ? 0.9 : 0 }}

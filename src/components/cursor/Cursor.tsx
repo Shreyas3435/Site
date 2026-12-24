@@ -145,7 +145,7 @@ export function Cursor() {
           style={{
             width: 220,
             height: 220,
-            background: "radial-gradient(circle, rgb(255 91 46 / 0.10) 0%, rgb(255 91 46 / 0) 65%)",
+            background: "radial-gradient(circle, color-mix(in srgb, var(--color-accent) 10%, transparent) 0%, color-mix(in srgb, var(--color-accent) 0%, transparent) 65%)",
             opacity: hidden ? 0 : 1,
           }}
         />
@@ -159,8 +159,8 @@ export function Cursor() {
             width: ringSize,
             height: ringSize,
             opacity: hidden ? 0 : 1,
-            borderColor: hover ? "rgb(255 91 46 / 0.9)" : "rgb(237 235 230 / 0.28)",
-            backgroundColor: hasLabel ? "rgb(255 91 46 / 0.95)" : hover ? "rgb(255 91 46 / 0.08)" : "transparent",
+            borderColor: hover ? "color-mix(in srgb, var(--color-accent) 90%, transparent)" : "color-mix(in srgb, var(--color-fg) 28%, transparent)",
+            backgroundColor: hasLabel ? "color-mix(in srgb, var(--color-accent) 95%, transparent)" : hover ? "color-mix(in srgb, var(--color-accent) 8%, transparent)" : "transparent",
             scale: pressed ? 0.85 : 1,
           }}
         >
@@ -181,7 +181,7 @@ export function Cursor() {
             width: hover ? 4 : 7,
             height: hover ? 4 : 7,
             opacity: hidden || hasLabel ? 0 : 1,
-            boxShadow: "0 0 12px 2px rgb(255 91 46 / 0.55)",
+            boxShadow: "0 0 12px 2px color-mix(in srgb, var(--color-accent) 55%, transparent)",
           }}
         />
       </div>

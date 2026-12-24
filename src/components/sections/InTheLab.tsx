@@ -18,7 +18,7 @@ export function InTheLab() {
             style={{ animationDelay: `${d}s` }}
           />
         ))}
-        <span className="absolute size-1.5 rounded-full bg-accent shadow-[0_0_24px_6px_rgb(255_91_46/0.35)]" />
+        <span className="absolute size-1.5 rounded-full bg-accent shadow-[0_0_24px_6px_color-mix(in_srgb,var(--color-accent)_35%,transparent)]" />
       </div>
 
       <div className="shell relative">

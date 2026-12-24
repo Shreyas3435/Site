@@ -8,6 +8,7 @@ import { useLenis } from "@/lib/smooth-scroll";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/Button";
 import { SmartLink } from "@/components/ui/SmartLink";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { MobileMenu } from "./MobileMenu";
 
 export function Header() {
@@ -96,14 +97,19 @@ export function Header() {
                 );
               })}
             </ul>
-            <Button to="/contact" size="sm" variant="primary">
-              Start a project
-            </Button>
+            <div className="flex items-center gap-4">
+              <ThemeToggle />
+              <Button to="/contact" size="sm" variant="primary">
+                Start a project
+              </Button>
+            </div>
           </nav>
 
+          <div className="relative z-[70] flex items-center gap-1 lg:hidden">
+          <ThemeToggle />
           <button
             type="button"
-            className="relative z-[70] flex h-11 items-center gap-3 pl-2 lg:hidden"
+            className="relative flex h-11 items-center gap-3 pl-2"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((o) => !o)}
@@ -137,6 +143,7 @@ export function Header() {
               />
             </span>
           </button>
+          </div>
         </div>
       </motion.header>
 
