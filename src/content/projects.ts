@@ -20,11 +20,15 @@ export type Project = {
   visual: ProjectVisual;
   /** Drop real image paths here (e.g. "/work/search-01.webp") to replace the abstract preview. */
   images: { src?: string; alt: string }[];
-  /** Shown as "Engagement" on the case study — a client name once one is approved. */
+  /** Shown as "Suited to" on the project page: the kind of business this fits, not a real client. */
   client: string;
   scope: string[];
   sections: CaseSection[];
 };
+
+/** Shown on every project page and in its crawler HTML. */
+export const PROJECT_NOTE =
+  "Representative project. It shows how we approach this kind of work; it is not a client case study.";
 
 export const projects: Project[] = [
   {
@@ -53,7 +57,7 @@ export const projects: Project[] = [
         body: "Query parsing and attribute extraction, synonym and abbreviation graphs, hybrid lexical + semantic ranking, and — before any tuning — an evaluation set built from real queries, so every change is measured instead of guessed.",
       },
       {
-        heading: "Outcome",
+        heading: "Intended outcome",
         body: "A search system the team can reason about: relevance tracked against a fixed evaluation set, tunable without redeploying, and ready for AI-assisted features like conversational search.",
       },
     ],
@@ -63,7 +67,7 @@ export const projects: Project[] = [
     index: "02",
     title: "Digital Product Platform",
     kicker: "Product / Full-stack",
-    summary: "Modern web platform built end to end — interface, API, data model and cloud infrastructure.",
+    summary: "A modern web platform designed end to end — interface, API, data model and cloud infrastructure.",
     tags: ["React", "FastAPI", "Database", "Cloud"],
     visual: "platform",
     images: [{ alt: "Platform dashboard" }, { alt: "System architecture diagram" }],
@@ -83,7 +87,7 @@ export const projects: Project[] = [
         body: "Scope cut to the smallest real version, a typed React frontend, FastAPI services with clear boundaries, a relational data model designed for the next pivots, and an automated deploy pipeline from week one.",
       },
       {
-        heading: "Outcome",
+        heading: "Intended outcome",
         body: "A working product in users' hands early, weekly demos throughout, and a codebase and pipeline that the next engineers can pick up without a rewrite.",
       },
     ],
@@ -113,7 +117,7 @@ export const projects: Project[] = [
         body: "Map the real process first, then build an event-driven pipeline connecting third-party APIs, AI-assisted document extraction, queues with retries, and human review for anything the system isn't confident about.",
       },
       {
-        heading: "Outcome",
+        heading: "Intended outcome",
         body: "Repetitive work handled by a pipeline that is observable end to end, with an audit trail for every decision and people kept in the loop where it counts.",
       },
     ],

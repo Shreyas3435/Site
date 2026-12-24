@@ -28,7 +28,7 @@ export const pages: PageMeta[] = [
   },
   {
     path: "/work",
-    title: "Work — Web, AI & Automation Projects | Arka Tech Labs",
+    title: "Work — Example Web, AI & Automation Projects | Arka Tech Labs",
     description:
       "Representative projects across product search, digital platforms and workflow automation, and how we approach each one.",
   },
@@ -52,8 +52,8 @@ export const pages: PageMeta[] = [
   },
   ...projects.map((p) => ({
     path: `/work/${p.slug}`,
-    title: `${p.title} — Case Study | Arka Tech Labs`,
-    description: p.summary,
+    title: `${p.title} — Example Project | Arka Tech Labs`,
+    description: `Representative project: ${p.summary}`,
   })),
 ];
 

@@ -23,7 +23,7 @@ const SCALE = 6; // logo-mark units → dial units
 const R_SUN = 6.5 * SCALE;
 
 const BLURB: Record<string, string> = {
-  "/work": "Systems we've built",
+  "/work": "Example systems",
   "/capabilities": "What we take on",
   "/#process": "How an engagement runs",
   "/#planner": "Scope your project",

@@ -47,7 +47,9 @@ export function ProjectCard({
             <span className="rounded-full bg-ink/70 px-2.5 py-1 text-fg backdrop-blur">
               {project.index} <span className="text-dim">/ {String(total).padStart(2, "0")}</span>
             </span>
-            {!cover?.src && <span className="hidden text-dim sm:block">Preview · screenshot slot</span>}
+            {!cover?.src && (
+              <span className="rounded-full bg-ink/70 px-2.5 py-1 text-fg-2 backdrop-blur">Example project</span>
+            )}
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/70 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         </div>
@@ -68,7 +70,7 @@ export function ProjectCard({
             ))}
           </ul>
           <span className="mt-7 inline-flex items-center gap-3 eyebrow text-fg">
-            Read case study <SlidingArrow />
+            See the approach <SlidingArrow />
           </span>
         </div>
       </SmartLink>
