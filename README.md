@@ -1,4 +1,28 @@
-# Arka site — phase 1 (frontend)
+<p align="center"><img src=".github/banner.svg" width="100%" alt="Arka: a turning sun"></p>
+
+# Arka
+
+**The website of a small software studio, built to be played with.** Pick what you need, how far along you are and when you need it, and the planner puts together a crew and a draft brief as you click.
+
+### [Visit arkatechlabs.com](https://arkatechlabs.com)
+
+> [!IMPORTANT]
+> **You're welcome to read this code. To run, copy, change or share it, [ask me first](https://github.com/Shreyas3435/Site/issues/new?title=Permission%20request&body=Who%20I%20am%3A%0A%0AWhat%20I%20want%20to%20use%3A%0A%0AWhat%20for%3A%0A).** It is not open source.
+
+```mermaid
+flowchart LR
+    A["Pick needs,<br/>stage, timeline"] --> B["Planner drafts<br/>crew and brief"] --> C["Use this brief"] --> D["Enquiry form,<br/>already filled in"] --> E["Email to<br/>the studio"]
+```
+
+<details>
+<summary><b>Things to try on the site</b></summary>
+
+- Build a brief in the project planner, then press **Use this brief**.
+- Move your mouse over the crew grid.
+- Turn on "reduce motion" on your device and reload: the site calms down.
+</details>
+
+## For developers
 
 React 19 + TypeScript + Vite + Tailwind v4. Animation with `motion`, smooth scroll with `lenis`, routing with `react-router`.
 
@@ -94,3 +118,12 @@ src/
 - **Custom cursor** only turns on for fine pointers (`hover: hover` + `pointer: fine`). Touch devices keep native behaviour. Text inputs always show the native caret. Add `data-cursor="Label"` to any element to show a label in the cursor ring.
 - **Reduced motion:** Lenis is disabled, the hero canvas draws one static frame, the horizontal work scroller becomes a vertical list, and CSS animations are cut short.
 - **Performance:** the hero canvas is 2D (no WebGL). It caps DPR at 1.75, scales point count to the viewport, and pauses when off-screen or when the tab is hidden. The cursor's rAF loop sleeps when the pointer is still. Secondary routes are code-split.
+
+## Want to use it?
+
+Ask, and tell me what you have in mind.
+
+- [Open a permission request](https://github.com/Shreyas3435/Site/issues/new?title=Permission%20request&body=Who%20I%20am%3A%0A%0AWhat%20I%20want%20to%20use%3A%0A%0AWhat%20for%3A%0A) (public, with the questions filled in)
+- Email [shreyass3435@gmail.com](mailto:shreyass3435@gmail.com) if you'd rather keep it private
+
+Please wait for a yes before you use anything. The full terms are in [LICENSE](LICENSE).
