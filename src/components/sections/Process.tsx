@@ -138,7 +138,7 @@ function MobileStep({ step }: { step: (typeof steps)[number] }) {
         aria-hidden="true"
         className={cn(
           "absolute -left-[calc(1.5rem+3.5px)] top-8 size-1.5 rounded-full transition-all duration-500",
-          on ? "scale-150 bg-accent shadow-[0_0_12px_2px_rgb(255_91_46/0.6)]" : seen ? "bg-accent/60" : "bg-dim",
+          on ? "scale-150 bg-accent shadow-[0_0_12px_2px_color-mix(in_srgb,var(--color-accent)_60%,transparent)]" : seen ? "bg-accent/60" : "bg-dim",
         )}
       />
       <p className={cn("eyebrow transition-colors", on ? "text-accent" : "text-dim")}>{step.index}</p>

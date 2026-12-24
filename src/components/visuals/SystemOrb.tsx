@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
+import { useTheme } from "@/hooks/useTheme";
 import { cn } from "@/lib/cn";
 
 /**
@@ -14,8 +15,12 @@ import { cn } from "@/lib/cn";
  * frame under prefers-reduced-motion, and scales point count to the viewport.
  */
 
-const FG = "237,235,230";
-const ACCENT = "255,91,46";
+// Canvas 2D can't resolve CSS custom properties, so the token colours are
+// mirrored here as "r,g,b" triplets and chosen per theme at runtime.
+const PALETTE = {
+  dark: { fg: "237,235,230", accent: "227,190,103" },
+  light: { fg: "23,21,14", accent: "154,122,40" },
+} as const;
 const NODES = ["API", "DB", "SEARCH", "MODEL", "QUEUE", "EDGE", "AUTH"];
 
 type Signal = { a: number; b: number; t: number; speed: number };
@@ -57,6 +62,8 @@ function nearestPairs(pts: Float32Array, n: number, k: number) {
 export function SystemOrb({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduced = usePrefersReducedMotion();
+  const theme = useTheme();
+  const { fg: FG, accent: ACCENT } = PALETTE[theme];
 
   useEffect(() => {
     const canvas = canvasRef.current!;
@@ -197,7 +204,7 @@ export function SystemOrb({ className }: { className?: string }) {
         const depth = (sz[i] + 1) * 0.5; // 0 back → 1 front
         let alpha = 0.06 + depth * depth * 0.62;
         let size = 0.7 + depth * 1.1;
-        let color = FG;
+        let color: string = FG;
         if (pointer.active) {
           const d = Math.hypot(sx[i] - px, sy[i] - py);
           if (d < lens && sz[i] > -0.1) {
@@ -372,7 +379,7 @@ export function SystemOrb({ className }: { className?: string }) {
       document.documentElement.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [reduced]);
+  }, [reduced, FG, ACCENT]);
 
   return <canvas ref={canvasRef} aria-hidden="true" className={cn("block size-full", className)} />;
 }

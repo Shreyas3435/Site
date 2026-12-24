@@ -151,15 +151,15 @@ function PlatformPreview() {
           <svg viewBox="0 0 300 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
             <defs>
               <linearGradient id={fillId} x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stopColor="#ff5b2e" stopOpacity="0.3" />
-                <stop offset="1" stopColor="#ff5b2e" stopOpacity="0" />
+                <stop offset="0" stopColor="var(--color-accent)" stopOpacity="0.3" />
+                <stop offset="1" stopColor="var(--color-accent)" stopOpacity="0" />
               </linearGradient>
             </defs>
             <path d="M0 80 C30 70 50 76 80 60 S130 50 160 44 S220 30 250 26 S290 16 300 12 V100 H0Z" fill={`url(#${fillId})`} />
             <motion.path
               d="M0 80 C30 70 50 76 80 60 S130 50 160 44 S220 30 250 26 S290 16 300 12"
               fill="none"
-              stroke="#ff5b2e"
+              stroke="var(--color-accent)"
               strokeWidth="1.2"
               vectorEffect="non-scaling-stroke"
               initial={{ pathLength: 0 }}
@@ -167,7 +167,7 @@ function PlatformPreview() {
               viewport={{ once: true }}
               transition={{ duration: 2, ease: EASE_OUT }}
             />
-            <path d="M0 88 C40 84 70 86 110 78 S190 72 230 66 S280 60 300 58" fill="none" stroke="rgb(237 235 230 / 0.2)" strokeWidth="1" vectorEffect="non-scaling-stroke" strokeDasharray="3 3" />
+            <path d="M0 88 C40 84 70 86 110 78 S190 72 230 66 S280 60 300 58" fill="none" stroke="color-mix(in srgb, var(--color-fg) 20%, transparent)" strokeWidth="1" vectorEffect="non-scaling-stroke" strokeDasharray="3 3" />
           </svg>
         </div>
         <div className="space-y-[2%]">
@@ -215,8 +215,8 @@ function AutomationPreview() {
           const d = path(nodes[a], nodes[b]);
           return (
             <g key={i}>
-              <path d={d} fill="none" stroke="rgb(237 235 230 / 0.18)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-              <circle r="0.9" fill="#ff5b2e">
+              <path d={d} fill="none" stroke="color-mix(in srgb, var(--color-fg) 18%, transparent)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+              <circle r="0.9" fill="var(--color-accent)">
                 <animateMotion dur={`${2.2 + (i % 3) * 0.4}s`} begin={`${i * 0.3}s`} repeatCount="indefinite" path={d} />
               </circle>
             </g>
